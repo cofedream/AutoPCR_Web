@@ -11,11 +11,11 @@ import { createFileRoute } from '@tanstack/react-router';
 import { getAccount, getAccountDailyResultList, postAccountAreaDaily } from '@api/Account';
 import { POPUP_FLAG_KEY, loadPopupFlag, emitDailyFinished, textFitPadding, safeSetItem, getDisplayName, busyAccountsRef, patchBusy } from '@components/Account/accountShared';
 import { getErrorDescription } from '@components/Account/Config';
-import { toaster } from '../../../../components/ui/toaster';
-import { Checkbox } from '../../../../components/ui/checkbox';
+import { toaster } from '../../../components/ui/toaster';
+import { Checkbox } from '../../../components/ui/checkbox';
 import ResultInfoModal from '@components/Account/ResultInfoModal';
 
-export const Route = createFileRoute('/daily/_sidebar/account/$account')({
+export const Route = createFileRoute('/_sidebar/account/$account')({
     component: AccountComponent,
     loader: ({ params: { account } }) => getAccount(account),
     errorComponent: () => <div> Not Found </div>,

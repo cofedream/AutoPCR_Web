@@ -9,16 +9,16 @@ import {
 import { LuMoon, LuSun } from 'react-icons/lu'
 
 import LoginWithPasswordComponent from "@components/Login/LoginWithPasswordComponent"
-import { Skeleton } from '../../components/ui/skeleton'
+import { Skeleton } from '../components/ui/skeleton'
 import autopcr from "@/assets/autopcr.svg"
 import { createFileRoute, isRedirect, redirect } from '@tanstack/react-router'
 import { keyframes } from '@emotion/react'
-import { useColorMode } from '../../components/ui/color-mode'
+import { useColorMode } from '../components/ui/color-mode'
 import { API } from '@api/APIUtils'
 import axios from 'axios'
-import { Route as AccountRoute } from '@routes/daily/_sidebar/account/index'
+import { Route as AccountRoute } from '@routes/_sidebar/account/index'
 
-export const Route = createFileRoute('/daily/login')({
+export const Route = createFileRoute('/login')({
     component: LoginComponent,
     // 已登录时登录页没有意义，直接送去账号主页
     beforeLoad: async () => {

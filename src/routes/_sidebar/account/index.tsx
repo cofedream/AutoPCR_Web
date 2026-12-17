@@ -12,6 +12,6 @@ function AccountOverview() {
     )
 }
 
-export const Route = createFileRoute('/daily/_sidebar/account/')({
+export const Route = createFileRoute('/_sidebar/account/')({
     component: AccountOverview,
 })

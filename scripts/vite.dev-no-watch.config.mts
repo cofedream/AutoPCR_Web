@@ -9,13 +9,21 @@ import { readFileSync } from 'fs';
 
 const version = JSON.parse(readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf-8')).version;
 
+function normalizeUrlPrefix(value: string): string {
+  const trimmed = (value || '').trim();
+  if (!trimmed || trimmed === '/') return '';
+  return ('/' + trimmed.replace(/^\/+|\/+$/g, '')).replace(/\/+$/, '');
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const urlPrefix = normalizeUrlPrefix(env.AUTOPCR_URL_PREFIX || '/autopcr');
+  const base = urlPrefix ? `${urlPrefix}/` : '/';
   return {
-    base: '/daily',
+    base,
     server: {
       proxy: {
-        '/daily/api': {
+        [`${urlPrefix}/api`]: {
           target: env.AUTOPCR_SERVER_HOST || 'http://localhost:13200',
           changeOrigin: true,
         },
@@ -33,7 +41,7 @@ export default defineConfig(({ mode }) => {
         '@routes': path.resolve(process.cwd(), 'src/routes'),
       },
     },
-    define: { APP_VERSION: JSON.stringify(version) },
+    define: { APP_VERSION: JSON.stringify(version), __URL_PREFIX__: JSON.stringify(urlPrefix) },
     plugins: [react(), TanStackRouterVite()],
   };
 });

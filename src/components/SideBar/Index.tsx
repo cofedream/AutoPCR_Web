@@ -19,10 +19,11 @@ import { LuMoon, LuSun } from 'react-icons/lu'
 import { useColorMode } from '../ui/color-mode'
 
 import { IconType } from 'react-icons'
-import { Route as InfoRoute } from "@routes/daily/_sidebar/account/index";
-import { Route as LoginRoute } from "@routes/daily/login";
+import { Route as InfoRoute } from "@routes/_sidebar/account/index";
+import { Route as LoginRoute } from "@routes/login";
 import { Tooltip } from '../../components/ui/tooltip'
-import { Route as UsersRoute } from "@routes/daily/_sidebar/user/index";
+import { Route as UsersRoute } from "@routes/_sidebar/user/index";
+import { withPrefix } from '@/config'
 import { ValidateResponse } from '@/interfaces/Account'
 import autopcr from "@/assets/autopcr.svg"
 import { postLogout } from '@api/Login'
@@ -105,7 +106,7 @@ export default function Nav() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        const eventSource = new EventSource('/daily/api/query_validate');
+        const eventSource = new EventSource(withPrefix('/api/query_validate'));
 
         eventSource.onmessage = function(event) {
             const res: ValidateResponse = JSON.parse(event.data as string) as ValidateResponse;

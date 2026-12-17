@@ -11,15 +11,23 @@ import envCompatible from 'vite-plugin-env-compatible';
 
 const version: string = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8')).version;
 
+function normalizeUrlPrefix(value: string): string {
+  const trimmed = (value || '').trim();
+  if (!trimmed || trimmed === '/') return '';
+  return ('/' + trimmed.replace(/^\/+|\/+$/g, '')).replace(/\/+$/, '');
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  const urlPrefix = normalizeUrlPrefix(env.AUTOPCR_URL_PREFIX || '/autopcr')
+  const base = urlPrefix ? `${urlPrefix}/` : '/'
 
   return {
-    base: '/daily',
+    base,
     server: {
       proxy: {
-        "/daily/api": {
+        [`${urlPrefix}/api`]: {
           target: env.AUTOPCR_SERVER_HOST || 'http://localhost:13200',
           changeOrigin: true,
         },
@@ -28,6 +36,7 @@ export default defineConfig(({ mode }) => {
     },
     define: {
       'APP_VERSION': JSON.stringify(version),
+      '__URL_PREFIX__': JSON.stringify(urlPrefix),
     },
     plugins: [
       react(),

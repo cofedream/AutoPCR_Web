@@ -1,6 +1,7 @@
 import axios, { AxiosError, AxiosRequestConfig } from 'axios';
 
-import { Route as LoginRoute } from "@routes/daily/login";
+import { Route as LoginRoute } from "@routes/login";
+import { API_BASE, withPrefix } from '@/config';
 import { toaster } from '@components/ui/toaster';
 
 // 扩展 AxiosRequestConfig 类型以支持自定义配置
@@ -26,7 +27,7 @@ const BASE_CONFIG: AxiosRequestConfig = {
 
 export const API = axios.create({
     ...BASE_CONFIG,
-    baseURL: "/daily/api/",
+    baseURL: API_BASE,
 });
 
 export const Fetch = axios.create({
@@ -73,8 +74,10 @@ const errorHandler = (error: AxiosError) => {
     if (error.response?.status === 401 && !error.config?.skipAuthRedirect) {
         // 使用 window.location.href 确保完全重定向，防止状态残留
         // 也可以使用 history.push 如果在 Router 上下文中，但在这里有点困难
-        if (window.location.pathname !== LoginRoute.to) {
-             window.location.href = LoginRoute.to;
+        // 注意：Route.to 不含 router basepath，直接操作 location 时要手动拼上前缀
+        const loginPath = withPrefix(LoginRoute.to);
+        if (window.location.pathname !== loginPath) {
+             window.location.href = loginPath;
         }
     }
 

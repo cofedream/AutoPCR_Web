@@ -1,6 +1,6 @@
 /**
  * 半月刊通知（原「周期通知」整体重构，审计十一后用户裁决）：
- * - 数据源：后端 /daily/api/schedule（半月刊结构化日程，{key, category, start_time, end_time, description}）
+ * - 数据源：后端 {URL_PREFIX}/api/schedule（默认 /autopcr/api/schedule，半月刊结构化日程，{key, category, start_time, end_time, description}）
  * - 通知触发：勾选类别的条目在开始日当天，按设置的 HH:mm 弹浏览器通知（每日至多一次，key 去重）
  * - 「正在进行」常驻：下拉菜单里显示勾选类别中当前开放的所有条目（MM:DD-MM:DD，不显时分）
  * - 刷新时机：本地缓存无过期条目时每天至多拉一次；有活动结束（end < today）立即重拉

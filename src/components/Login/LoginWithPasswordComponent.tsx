@@ -18,7 +18,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 
 import { Checkbox } from '../../components/ui/checkbox'
 import { Field } from '../../components/ui/field'
-import { Route as InfoRoute } from '@routes/daily/_sidebar/account/index'
+import { Route as InfoRoute } from '@routes/_sidebar/account/index'
 import { postLoginWithPassword } from '@api/Login'
 import { postRegister } from '@api/Register'
 import { toaster } from '../../components/ui/toaster'

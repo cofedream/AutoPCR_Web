@@ -23,9 +23,13 @@ const rows = [
     { key: '公会战:16', category: '公会战', start_time: '2026/09/26', end_time: '2026/09/30', description: '公会战' },
     { key: '公会战排名公示:17', category: '公会战排名公示', start_time: '2026/10/07', end_time: '2026/10/28', description: '公会战排名公示' },
 ];
+const rawPrefix = (process.env.AUTOPCR_URL_PREFIX ?? '/autopcr').trim();
+const urlPrefix = !rawPrefix || rawPrefix === '/'
+    ? ''
+    : '/' + rawPrefix.replace(/^\/+|\/+$/g, '').replace(/\/+$/, '');
 createServer((req, res) => {
     const url = req.url ?? '';
-    if (url.startsWith('/daily/api/schedule')) {
+    if (url.startsWith(`${urlPrefix}/api/schedule`)) {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(rows));
         return;

@@ -1,10 +1,12 @@
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 
+import { URL_PREFIX } from './config'
 import { routeTree } from './routeTree.gen'
 
 // Set up a Router instance
 const router = createRouter({
     routeTree,
+    basepath: URL_PREFIX || '/',
     defaultPreload: 'intent',
     context: {
     },

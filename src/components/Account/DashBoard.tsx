@@ -23,7 +23,7 @@ import Alert from '../alert';
 import { AxiosError } from 'axios';
 import { Checkbox } from '../../components/ui/checkbox';
 import { IconButton } from '../../components/ui/icon-button';
-import { Route as LoginRoute } from '@routes/daily/login';
+import { Route as LoginRoute } from '@routes/login';
 import NiceModal from '@ebay/nice-modal-react';
 import ReadmeModal from './ReadmeModal';
 import { Tooltip } from '../../components/ui/tooltip';

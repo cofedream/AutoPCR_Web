@@ -11,7 +11,7 @@ interface ValidateSearch {
     challenge: string
 }
 
-export const Route = createFileRoute('/daily/validate')({
+export const Route = createFileRoute('/validate')({
     validateSearch: (search: Record<string, unknown>): ValidateSearch => {
         // validate and parse the search params into a typed state
         return {

@@ -4,7 +4,7 @@ import { FiActivity, FiCheck, FiCopy, FiTarget, FiUpload, FiUserX, FiX } from 'r
 import React, { ChangeEvent, useRef } from 'react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-import { Route as DashBoardRoute } from '@routes/daily/_sidebar/account/index';
+import { Route as DashBoardRoute } from '@routes/_sidebar/account/index';
 import Alert from '../alert';
 import { AxiosError } from 'axios';
 import { IconButton } from '../../components/ui/icon-button';
